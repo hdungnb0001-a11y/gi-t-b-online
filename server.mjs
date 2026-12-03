@@ -180,9 +180,20 @@ async function startTikTok(user) {
   const gen = generation;
   currentUser = user;
   let lib;
-  try { lib = await import('tiktok-live-connector'); }
-  catch { if (gen === generation) setStatus({ state: 'error', message: 'Chưa cài thư viện. Chạy: npm install' }); return; }
+  try {
+    lib = await import('tiktok-live-connector');
+  } catch (err) {
+    console.error('[LỖI NẠP TIKTOK CONNECTOR]', err);
+    if (gen === generation) {
+      setStatus({
+        state: 'error',
+        message: 'Lỗi nạp thư viện TikTok: ' + (err?.message ?? err)
+      });
+    }
+    return;
+  }
   if (gen !== generation) return;
+;
   const Conn = lib.TikTokLiveConnection ?? lib.WebcastPushConnection;
   const later = (ms) => { clearTimeout(retryTimer); retryTimer = setTimeout(connect, ms); };
   function connect() {
