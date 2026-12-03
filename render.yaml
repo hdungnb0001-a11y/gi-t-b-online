@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hop-hoan-tong
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: ACCESS_KEY
+        sync: false
+      - key: TIKTOK_USER
+        sync: false

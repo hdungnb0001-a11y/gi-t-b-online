@@ -1,0 +1,8 @@
+{
+  "appId": "vn.giutbo.online",
+  "appName": "Giựt Bồ Online",
+  "webDir": "www",
+  "backgroundColor": "#0c0822",
+  "server": { "androidScheme": "https", "cleartext": true },
+  "android": { "allowMixedContent": true }
+}
