@@ -1,0 +1,11 @@
+{
+  "name": "hop-hoan-tong-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vỏ ứng dụng Android/iOS cho Giựt Bồ Online Live",
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  }
+}

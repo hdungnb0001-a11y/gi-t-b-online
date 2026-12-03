@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Giựt Bồ">
+<meta name="theme-color" content="#2a0709"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Giựt Bồ Online</title>
+<style>/*CSS*/</style></head><body>
+<canvas id="cv"></canvas>
+<button class="fab" id="bSnd" title="Bật/tắt tiếng">🔊</button><button class="fab" id="bMenu" title="Cài đặt">⚙</button>
+<button class="fab" id="bHelp" title="Hướng dẫn chơi">?</button>
+<div id="help" hidden><div class="hbox" role="dialog" aria-label="Hướng dẫn chơi">
+<button class="hx" id="hClose" aria-label="Đóng">×</button>
+<h2>Hướng dẫn chơi Giựt Bồ Online</h2>
+<p class="hl">Bạn là khách trong lễ đường. Tặng quà để leo top, kết đôi, giựt bồ và đánh ghen.</p>
+<div class="hg">
+<section><h3>1. Vào cuộc</h3><ul><li>Gõ <b>nam</b> hoặc <b>nữ</b> để chọn giới tính.</li><li>Bạn tự ngồi vào bàn. Gõ <b>bàn 1</b> đến <b>bàn 6</b> để đổi bàn.</li><li>Đi lại: <b>trái</b>, <b>phải</b>, <b>lên</b>, <b>xuống</b> (thêm số 1-5, ví dụ <b>phải 3</b>), <b>giữa</b>, <b>cửa</b>, <b>ngồi</b>, <b>vẫy tay</b>.</li><li>Lễ đài chỉ dành cho tân lang và tân nương. Người khác gõ <b>lên</b> sẽ bị chặn.</li></ul></section>
+<section><h3>2. Điểm xếp hạng</h3><table><tr><th>Quà</th><th>Điểm</th></tr><tr><td>1 xu</td><td>5</td></tr><tr><td>5 xu</td><td>50</td></tr><tr><td>30 xu</td><td>200</td></tr></table><p>Top 1 nam là <b>tân lang</b>, top 1 nữ là <b>tân nương</b>, tự lên lễ đài.</p></section>
+<section><h3>3. Kết đôi</h3><ul><li>Một trong hai người trên đài gõ <b>cầu hôn</b>.</li><li>Người kia gõ <b>đồng ý</b> hoặc <b>từ chối</b> trong 60 giây.</li><li>Thành đôi thì băng rôn hiện "Happy Wedding".</li></ul></section>
+<section><h3>4. Giựt bồ</h3><ul><li>Sau khi kết đôi, ai cùng giới tính tặng quà vượt điểm người đang đứng đài sẽ đá người đó ra và thế chỗ.</li><li>Thông báo: "B đã thành công giựt bồ của A".</li></ul></section>
+<section class="wide"><h3>5. Đánh ghen</h3><ul><li>Người bị giựt gõ <b>đánh ghen @tên</b> trong 150 giây. Trận kéo dài 40 giây.</li><li>Hai bên tự tặng quà để tăng sức mạnh. Khán giả cổ vũ bằng quà theo đội, giá xu như nhau:</li></ul>
+<table class="two"><tr><th>Đội A (người bị giựt)</th><th>Đội B (người giựt)</th></tr><tr><td>Hoa hồng 1 xu</td><td>TikTok 1 xu</td></tr><tr><td>Heo con 5 xu</td><td>Tim ngón tay 5 xu</td></tr><tr><td>Bánh vòng 30 xu</td><td>Nước hoa 20 xu</td></tr></table>
+<ul><li>Quà khác: gõ <b>phe A</b> hoặc <b>phe B</b> để chọn bên.</li><li>Người thắng giữ hoặc giành lại ngôi. Người thua bị khiêng cáng ra ngoài và 30 giây sau mới quay lại.</li></ul></section>
+</div>
+<button class="btn" id="hOk">Đã hiểu, vào game</button>
+</div></div>
+<div id="start" hidden><div class="card">
+<h1>GIỰT BỒ ONLINE</h1><div class="sub">Trò chơi tương tác TikTok LIVE trong lễ đường</div>
+<button class="btn" id="bHelp2" style="margin-bottom:8px">📖 Xem hướng dẫn chơi</button>
+<button class="btn alt" id="bStartSim">▶ Chơi thử ngay (khách giả lập)</button>
+<div class="small">Không cần TikTok: khách ảo tự vào, tặng quà, cầu hôn, giựt bồ, đánh ghen để bạn xem game chạy.</div>
+<hr style="border-color:#5a2a2a;margin:14px 0">
+<b style="color:#ffe9a8">Live thật trên TikTok</b>
+<label>Địa chỉ máy chủ cầu nối (xem hướng dẫn)</label><input id="iSrv" type="text" placeholder="https://ten-may-chu.onrender.com" autocapitalize="none" autocorrect="off">
+<label>ID TikTok của bạn (không có @)</label><input id="iUser" type="text" placeholder="vd: ten.tiktok" autocapitalize="none" autocorrect="off">
+<label>Mã truy cập (nếu máy chủ đặt)</label><input id="iKey" type="password" autocomplete="off">
+<button class="btn" id="bStartLive">Kết nối &amp; bắt đầu live</button><div id="iErr"></div><div id="stat"></div>
+</div></div>
+<div id="panel"><button class="x" id="pClose">×</button><b style="font-size:17px;color:#ffe9a8">Cài đặt</b>
+<h3>Âm thanh</h3><label><input type="checkbox" id="cVoice"> Đọc to thông báo (giọng tiếng Việt)</label>
+<h3>Bộ quà cổ vũ khi đánh ghen</h3><div class="small">Tên quà TikTok khác nhau theo vùng; ghi tên tiếng Anh hiển thị trên TikTok, cách nhau dấu phẩy. Quà ngoài danh sách: người xem gõ "phe A" hoặc "phe B" để chọn bên.</div>
+<label>Đội A (người bị giựt)</label><textarea id="tA" rows="2"></textarea><label>Đội B (người giựt)</label><textarea id="tB" rows="2"></textarea>
+<div class="row"><button id="tSave">Lưu bộ quà</button></div>
+<h3>Thử như người xem</h3><input id="sUser" type="text" placeholder="Tên người xem thử" value="Khách Thử"><input id="sText" type="text" placeholder="Gõ bình luận: nam, bàn 3, cầu hôn..." style="margin-top:6px">
+<div class="row"><button id="sChat">Gửi bình luận</button><button id="sJoin">Vào</button><button id="sLeave">Rời</button><button id="sLike">Thả tim ×20</button></div>
+<div class="row"><label style="margin:0">Số lượng <input id="sCount" type="number" value="1" min="1" style="width:70px"></label></div>
+<div class="row"><button data-gift="rose">🌹 Rose 1</button><button data-gift="pig">🐷 Piggy 5</button><button data-gift="donut">🍩 Doughnut 30</button><button data-gift="tiktok">TikTok 1</button><button data-gift="fheart">Finger Heart 5</button><button data-gift="perfume">Perfume 20</button><button data-gift="big">Galaxy 100</button></div>
+<label><input type="checkbox" id="sAuto"> Tự động giả lập khách</label>
+<div class="row"><button id="sSelf">Kiểm tra trước live</button><button id="sReset">Ván mới</button></div><div id="selfOut" hidden></div>
+<h3>Phiên điểm</h3><div class="small">Rời live thì nhân vật đi ra cửa, điểm được giữ lại đến hết ngày. Sang ngày mới điểm xếp hạng tự làm mới (nút "Ván mới" làm mới ngay).</div>
+<h3>🏆 Bảng điểm cao nhất</h3><div id="board"></div></div>
+<script>/*JS*/</script></body></html>
