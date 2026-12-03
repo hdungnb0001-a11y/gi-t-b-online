@@ -59,6 +59,18 @@ function fromHome(req) {
 }
 function allowed(req, url) {
   if (ACCESS_KEY) return url.searchParams.get('key') === ACCESS_KEY;
+
+  const host = String(req.headers.host || '').toLowerCase();
+  const origin = String(req.headers.origin || '');
+
+  if (origin && host) {
+    try {
+      if (new URL(origin).host.toLowerCase() === host) return true;
+    } catch {}
+  }
+
+  if (req.headers['sec-fetch-site'] === 'same-origin') return true;
+
   return fromHome(req);
 }
 
